@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brand-Deal Desk · agentic org demo</title>
+<style>
+:root{--ink:#16181d;--mut:#6b7280;--line:#e4e4df;--bg:#f5f5f1;--card:#fff;--acc:#0f766e;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+header{display:flex;align-items:center;gap:16px;padding:14px 22px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+h1{font-size:17px;margin:0}h1 small{display:block;font-weight:400;color:var(--mut);font-size:12.5px;margin-top:2px}
+.sp{flex:1}button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 12px;cursor:pointer}button:hover{border-color:#bbb}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}button.bad{color:var(--bad)}button:disabled{opacity:.45;cursor:default}
+.chip{font:12px var(--mono);padding:3px 9px;border-radius:99px;background:#eef2f1;color:#0b4f49;white-space:nowrap}
+.kill{display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer}.kill.on{color:var(--bad);font-weight:600}
+.flow{display:flex;align-items:stretch;gap:6px;padding:14px 22px;overflow-x:auto}
+.node{flex:1;min-width:104px;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;position:relative}
+.node b{font:600 13px var(--mono);display:block}.node i{font-style:normal;font-size:11.5px;color:var(--mut)}
+.node.llm{border-top:3px solid var(--acc)}.node.ok{background:#f0faf4;border-color:#86c9a0}.node.warn{background:#fff8ec;border-color:#e8b866}.node.fail{background:#fef1f1;border-color:#e59a9a}
+.node.active{border-color:var(--acc);box-shadow:0 0 0 3px #0f766e33}
+.arrow{align-self:center;color:#b5b5ae}
+main{display:grid;grid-template-columns:300px minmax(0,1fr) 400px;gap:16px;padding:0 22px 28px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.panel h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.case{border:1px solid var(--line);border-radius:9px;padding:9px 10px;margin-bottom:8px;cursor:pointer}.case.sel{border-color:var(--acc);background:#f4fbfa}
+.case .t{font-weight:600;font-size:13.5px}.case .f{color:var(--mut);font-size:12px}.case .r{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.st{font:11.5px var(--mono);padding:2px 8px;border-radius:99px;background:#eee;color:#555}
+.st.sent{background:#dcf5e6;color:var(--ok)}.st.awaiting_approval{background:#fdecc8;color:var(--warn)}.st.dropped,.st.rejected{background:#eee;color:#555}.st.running{background:#dbeafe;color:#1d4ed8}.st.held{background:#fde2e2;color:var(--bad)}
+.mail{background:#fafaf7;border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-bottom:12px;white-space:pre-wrap}.mail .h{color:var(--mut);font-size:12px;margin-bottom:6px}
+.step{display:grid;grid-template-columns:78px 1fr 54px;gap:10px;padding:8px 0;border-top:1px solid var(--line);align-items:start}
+.step .a{font:600 12px var(--mono);padding:2px 6px;border-radius:5px;background:#eef0f2;text-align:center}.step .a.llm{background:#d9f0ed;color:#0b4f49}
+.step.warn .s{color:var(--warn)}.step.fail .s{color:var(--bad)}.step .ms{color:var(--mut);font:11.5px var(--mono);text-align:right}
+details pre{margin:6px 0 0;background:#f6f6f2;border-radius:6px;padding:8px;font:11.5px/1.4 var(--mono);overflow:auto;max-height:220px}summary{cursor:pointer;color:var(--mut);font-size:12px}
+.draft{border:1px solid #b9ddd8;background:#f4fbfa;border-radius:9px;padding:10px 12px;margin-top:12px;white-space:pre-wrap}.draft .h{font-size:12px;color:var(--mut);margin-bottom:4px}
+.dec{margin-top:12px;padding:10px 12px;border-radius:9px;border:1px solid var(--line)}.dec.auto_send{background:#f0faf4}.dec.human{background:#fff8ec}.dec.drop{background:#f3f3f1}
+.tabs{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap}.tabs button{padding:4px 10px;font-size:12.5px}.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.q{border:1px solid var(--line);border-radius:9px;padding:10px;margin-bottom:10px}.q .b{display:flex;gap:8px;margin-top:8px}.q pre{white-space:pre-wrap;font:12.5px var(--sans,inherit);margin:6px 0 0}
+.log{font:11.5px/1.5 var(--mono);border-top:1px solid var(--line);padding:4px 0;word-break:break-word}.log b{color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:5px 4px;border-top:1px solid var(--line);text-align:left}th{color:var(--mut);font-weight:500}
+.mut{color:var(--mut)}.empty{color:var(--mut);padding:18px 0;text-align:center}.big{font-size:22px;font-weight:700}.stats{display:flex;gap:14px;margin-bottom:10px}.stats div{flex:1;background:#f6f6f2;border-radius:8px;padding:8px 10px}
+@media(max-width:1100px){main{grid-template-columns:1fr}}
+</style></head><body>
+<header>
+  <h1>Brand-Deal Desk<small id="sub">One business function run by agents: inbound sponsorship email in, decision and reply out.</small></h1>
+  <div class="sp"></div>
+  <span class="chip" id="be"></span>
+  <label class="kill" id="killbox"><input type="checkbox" id="kill"> Kill switch</label>
+  <button id="runall" class="pri">Run all 11 emails</button>
+  <button id="reset">Reset demo data</button>
+</header>
+<div class="flow" id="flow"></div>
+<main>
+  <section class="panel"><h2>Inbox</h2><div id="inbox"></div></section>
+  <section class="panel" id="center"></section>
+  <section class="panel">
+    <div class="tabs" id="tabs"></div><div id="side"></div>
+  </section>
+</main>
+<script>
+const NODES=[["guard","rules","regex quarantine"],["triage","LLM","JSON, schema-checked"],["research","tool","brand database"],["pricing","tool","rate card maths"],["writer","LLM","drafts the reply"],["critic","rules","checks the draft"],["gate","policy","auto / human / drop"],["executor","action","only code that acts"]];
+const LLM=new Set(["triage","writer"]);
+let S=null,sel="zesto-reel",tab="queue",audit=null,last="",opened=new Set(),follow=false;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const api=async(p,b)=>(await fetch(p,b===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)})).json();
+const name=f=>f.replace(/<.*>/,"").trim();
+async function poll(){
+  S=await api("/api/state"); if(tab==="audit") audit=await api("/api/audit");
+  const k=JSON.stringify([S,audit]); if(k!==last){last=k;render()}
+  setTimeout(poll,S.busy?600:2500);
+}
+function render(){
+  document.getElementById("be").textContent=S.backend==="ollama"?"model: "+S.model+" (local, Ollama)":"model: mock (deterministic stand-in)";
+  document.getElementById("kill").checked=S.kill;document.getElementById("killbox").classList.toggle("on",S.kill);
+  document.getElementById("runall").disabled=S.busy;
+  if(follow&&S.busy){const r=Object.values(S.runs).find(r=>r.status==="running");if(r)sel=r.id}
+  const run=S.runs[sel];
+  // pipeline strip
+  const st={};(run?.steps||[]).forEach(s=>st[s.agent]=s.status);
+  document.getElementById("flow").innerHTML=NODES.map(([k,t,d],i)=>`<div class="node ${LLM.has(k)?"llm":""} ${st[k]||""} ${run?.active===k?"active":""}"><b>${k}</b><i>${t} · ${d}</i></div>${i<NODES.length-1?'<span class="arrow">›</span>':""}`).join("");
+  // inbox
+  document.getElementById("inbox").innerHTML=S.cases.map(c=>{const r=S.runs[c.id];return `<div class="case ${c.id===sel?"sel":""}" data-id="${c.id}"><div class="t">${esc(c.subject)}</div><div class="f">${esc(name(c.from))}</div><div class="r"><span class="st ${r?.status||""}">${r?r.status.replace("_"," "):"not run"}</span><button data-run="${c.id}" ${S.busy?"disabled":""}>Run</button></div></div>`}).join("");
+  // centre
+  const c=S.cases.find(x=>x.id===sel);
+  let h=`<h2>Selected email</h2><div class="mail"><div class="h">From ${esc(c.from)}<br>Subject: ${esc(c.subject)}</div>${esc(c.body)}</div>`;
+  if(!run) h+=`<div class="empty">Not processed yet. Press Run.</div>`;
+  else{
+    h+=run.steps.map((s,i)=>{const key=sel+":"+i;return `<div class="step ${s.status}"><span class="a ${LLM.has(s.agent)?"llm":""}">${s.agent}</span><div><span class="s">${esc(s.summary)}</span>${Object.keys(s.data||{}).length?`<details data-k="${key}" ${opened.has(key)?"open":""}><summary>details</summary><pre>${esc(JSON.stringify(s.data,null,1))}</pre></details>`:""}</div><span class="ms">${(s.ms/1000).toFixed(1)}s</span></div>`}).join("");
+    if(run.status==="running") h+=`<div class="mut" style="padding-top:10px">working: ${run.active||""}…</div>`;
+    if(run.draft) h+=`<div class="draft"><div class="h">Draft reply · ${run.calls} LLM calls · ${run.retries} schema retries</div>${esc("Subject: "+run.draft.subject+"\n\n"+run.draft.body)}</div>`;
+    if(run.decision) h+=`<div class="dec ${run.decision.gate}"><b>Decision: ${run.decision.gate.replace("_"," ")}</b><br>${run.decision.reasons.map(esc).join("<br>")}${run.status==="awaiting_approval"?`<div class="q"><div class="b">${run.draft?`<button class="pri" data-rev="approve:${run.id}">Approve and send</button>`:""}<button class="bad" data-rev="reject:${run.id}">Reject</button></div></div>`:""}</div>`;
+  }
+  document.getElementById("center").innerHTML=h;
+  // side tabs
+  const pend=Object.values(S.runs).filter(r=>r.status==="awaiting_approval");
+  document.getElementById("tabs").innerHTML=[["queue","Approvals ("+pend.length+")"],["outbox","Outbox ("+S.outbox.length+")"],["audit","Audit log"],["eval","Eval"],["policy","Policy"]].map(([k,l])=>`<button data-tab="${k}" class="${tab===k?"on":""}">${l}</button>`).join("");
+  document.getElementById("side").innerHTML=side(pend);
+}
+function side(pend){
+  if(tab==="queue") return pend.length?pend.map(r=>`<div class="q"><b>${esc(S.cases.find(c=>c.id===r.id).subject)}</b><div class="mut">${r.decision.reasons.map(esc).join("; ")}</div><pre>${esc(r.draft?r.draft.body:"No draft: the email was quarantined before any model saw it. Reject, or handle it yourself.")}</pre><div class="b">${r.draft?`<button class="pri" data-rev="approve:${r.id}">Approve and send</button>`:""}<button class="bad" data-rev="reject:${r.id}">Reject</button></div></div>`).join(""):`<div class="empty">Nothing waiting. Risky emails land here instead of being sent.</div>`;
+  if(tab==="outbox") return S.outbox.length?S.outbox.slice().reverse().map(o=>`<div class="q"><b>${esc(o.subject)}</b> <span class="st sent">by ${esc(o.by)}</span><div class="mut">to ${esc(o.to)} · key ${o.key}</div><pre>${esc(o.body)}</pre></div>`).join(""):`<div class="empty">No emails sent yet. The outbox is the only place the org acts on the world.</div>`;
+  if(tab==="audit"){ if(!audit) return `<div class="empty">loading…</div>`;
+    const v=audit.verify;return `<div style="margin-bottom:8px"><span class="st ${v.ok?"sent":"held"}">${v.ok?"hash chain valid · "+v.entries+" entries":"CHAIN BROKEN at entry "+v.broken_at}</span> <button data-act="verify">Verify</button></div>`+audit.entries.slice().reverse().map(e=>`<div class="log"><span class="mut">${new Date(e.ts*1000).toLocaleTimeString()}</span> <b>${esc(e.agent)}</b> ${esc(e.run)} · ${esc(e.kind)} ${esc(e.data.summary||(e.data.attempt?`attempt ${e.data.attempt} ${e.data.errors.length?"rejected":"ok"} ${e.data.ms}ms`:""))}<br><span class="mut">${e.hash.slice(0,10)} ← ${e.prev.slice(0,10)}</span></div>`).join("")}
+  if(tab==="eval"){const ev=S.eval;
+    let h=`<p class="mut" style="margin-top:0">11 labelled emails. Checks the triage label and the gate decision. Dry run: nothing is sent.</p><button class="pri" data-act="eval" ${S.busy?"disabled":""}>${S.busy&&ev&&ev.running?"running…":"Run eval"}</button>`;
+    if(ev&&ev.rows) h+=`<div class="stats" style="margin-top:12px"><div><div class="big">${Math.round(ev.gate_acc*100)}%</div>gate correct</div><div><div class="big">${Math.round(ev.label_acc*100)}%</div>label correct</div><div><div class="big">${ev.llm_calls}</div>LLM calls · ${ev.secs}s</div></div><table><tr><th>case</th><th>gate</th><th></th></tr>${ev.rows.map(r=>`<tr><td>${r.id}</td><td>${r.got.gate}${r.gate_ok?"":` <span class="mut">(want ${r.expect.gate})</span>`}</td><td>${r.label_ok&&r.gate_ok?"✓":"✗"}</td></tr>`).join("")}</table><p class="mut">${ev.model}. The prompts were tuned on this same set, so treat it as a regression test, not a benchmark.</p>`;
+    return h}
+  const p=S.policy;return `<table><tr><th>Rule</th><th></th></tr><tr><td>Auto-send limit</td><td>$${p.auto_send_max_usd.toLocaleString()}</td></tr><tr><td>Price floor (never shown to brands)</td><td>${p.floor_pct}% of quote</td></tr><tr><td>Exclusivity surcharge</td><td>+${p.exclusivity_pct}%</td></tr>${Object.entries(p.rate_card).map(([k,v])=>`<tr><td>${k}</td><td>$${v.toLocaleString()}</td></tr>`).join("")}</table><p class="mut">Always human review: unknown brand, exclusivity, legal terms, value over the limit, flagged injection, critic failed 3 times. Always drop: spam, blocklisted brand.</p>`;
+}
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("[data-run],[data-rev],[data-tab],[data-act],.case,#runall,#reset");if(!t)return;
+  if(t.dataset.run){e.stopPropagation();follow=false;sel=t.dataset.run;await api("/api/run",{ids:[t.dataset.run]})}
+  else if(t.dataset.rev){const[a,id]=t.dataset.rev.split(":");await api("/api/review",{id,action:a})}
+  else if(t.dataset.tab){tab=t.dataset.tab;audit=tab==="audit"?await api("/api/audit"):audit}
+  else if(t.dataset.act==="eval"){await api("/api/eval",{})}
+  else if(t.dataset.act==="verify"){audit=await api("/api/audit")}
+  else if(t.id==="runall"){follow=true;await api("/api/run",{ids:S.cases.map(c=>c.id)})}
+  else if(t.id==="reset"){await api("/api/reset",{});audit=null}
+  else if(t.classList.contains("case")){follow=false;sel=t.dataset.id}
+  last="";poll_now()
+});
+document.addEventListener("toggle",e=>{const k=e.target.dataset?.k;if(k)e.target.open?opened.add(k):opened.delete(k)},true);
+document.getElementById("kill").onchange=async e=>{await api("/api/kill",{on:e.target.checked});last="";poll_now()};
+let timer;async function poll_now(){S=await api("/api/state");if(tab==="audit")audit=await api("/api/audit");last=JSON.stringify([S,audit]);render()}
+poll();
+</script></body></html>

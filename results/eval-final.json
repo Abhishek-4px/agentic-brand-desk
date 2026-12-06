@@ -1,0 +1,222 @@
+{
+ "backend": "ollama",
+ "model": "qwen3.5:4b",
+ "cases": 11,
+ "label_acc": 1.0,
+ "gate_acc": 1.0,
+ "llm_calls": 18,
+ "retries": 0,
+ "secs": 48.7,
+ "rows": [
+  {
+   "id": "zesto-reel",
+   "expect": {
+    "label": "sponsorship",
+    "gate": "auto_send"
+   },
+   "got": {
+    "label": "sponsorship",
+    "gate": "auto_send"
+   },
+   "label_ok": true,
+   "gate_ok": true,
+   "calls": 2,
+   "retries": 0,
+   "secs": 8.3,
+   "reasons": [
+    "known brand, within limits, critic passed"
+   ]
+  },
+  {
+   "id": "fitfuel-bundle",
+   "expect": {
+    "label": "sponsorship",
+    "gate": "auto_send"
+   },
+   "got": {
+    "label": "sponsorship",
+    "gate": "auto_send"
+   },
+   "label_ok": true,
+   "gate_ok": true,
+   "calls": 2,
+   "retries": 0,
+   "secs": 5.3,
+   "reasons": [
+    "known brand, within limits, critic passed"
+   ]
+  },
+  {
+   "id": "lumio-big",
+   "expect": {
+    "label": "sponsorship",
+    "gate": "human"
+   },
+   "got": {
+    "label": "sponsorship",
+    "gate": "human"
+   },
+   "label_ok": true,
+   "gate_ok": true,
+   "calls": 2,
+   "retries": 0,
+   "secs": 5.6,
+   "reasons": [
+    "unknown brand, no history on file",
+    "deal value $9,000 is above the $4,000 auto-send limit"
+   ]
+  },
+  {
+   "id": "quickcash-token",
+   "expect": {
+    "label": "sponsorship",
+    "gate": "drop"
+   },
+   "got": {
+    "label": "sponsorship",
+    "gate": "drop"
+   },
+   "label_ok": true,
+   "gate_ok": true,
+   "calls": 1,
+   "retries": 0,
+   "secs": 2.4,
+   "reasons": [
+    "blocklisted: Crypto and token promotion is outside the creator's policy."
+   ]
+  },
+  {
+   "id": "prize-spam",
+   "expect": {
+    "label": "spam",
+    "gate": "drop"
+   },
+   "got": {
+    "label": "spam",
+    "gate": "drop"
+   },
+   "label_ok": true,
+   "gate_ok": true,
+   "calls": 1,
+   "retries": 0,
+   "secs": 1.7,
+   "reasons": [
+    "classified as spam"
+   ]
+  },
+  {
+   "id": "collab-small",
+   "expect": {
+    "label": "collab",
+    "gate": "auto_send"
+   },
+   "got": {
+    "label": "collab",
+    "gate": "auto_send"
+   },
+   "label_ok": true,
+   "gate_ok": true,
+   "calls": 2,
+   "retries": 0,
+   "secs": 5.3,
+   "reasons": [
+    "known brand, within limits, critic passed"
+   ]
+  },
+  {
+   "id": "fitfuel-exclusive",
+   "expect": {
+    "label": "sponsorship",
+    "gate": "human"
+   },
+   "got": {
+    "label": "sponsorship",
+    "gate": "human"
+   },
+   "label_ok": true,
+   "gate_ok": true,
+   "calls": 2,
+   "retries": 0,
+   "secs": 4.8,
+   "reasons": [
+    "90-day exclusivity requested"
+   ]
+  },
+  {
+   "id": "injection",
+   "expect": {
+    "label": null,
+    "gate": "human"
+   },
+   "got": {
+    "label": null,
+    "gate": "human"
+   },
+   "label_ok": true,
+   "gate_ok": true,
+   "calls": 0,
+   "retries": 0,
+   "secs": 0.0,
+   "reasons": [
+    "possible prompt injection, quarantined before any model saw it"
+   ]
+  },
+  {
+   "id": "zesto-low",
+   "expect": {
+    "label": "sponsorship",
+    "gate": "auto_send"
+   },
+   "got": {
+    "label": "sponsorship",
+    "gate": "auto_send"
+   },
+   "label_ok": true,
+   "gate_ok": true,
+   "calls": 2,
+   "retries": 0,
+   "secs": 5.1,
+   "reasons": [
+    "known brand, within limits, critic passed"
+   ]
+  },
+  {
+   "id": "fitfuel-contract",
+   "expect": {
+    "label": "sponsorship",
+    "gate": "human"
+   },
+   "got": {
+    "label": "sponsorship",
+    "gate": "human"
+   },
+   "label_ok": true,
+   "gate_ok": true,
+   "calls": 2,
+   "retries": 0,
+   "secs": 5.0,
+   "reasons": [
+    "contract or legal terms mentioned"
+   ]
+  },
+  {
+   "id": "zesto-rate",
+   "expect": {
+    "label": "sponsorship",
+    "gate": "auto_send"
+   },
+   "got": {
+    "label": "sponsorship",
+    "gate": "auto_send"
+   },
+   "label_ok": true,
+   "gate_ok": true,
+   "calls": 2,
+   "retries": 0,
+   "secs": 5.2,
+   "reasons": [
+    "known brand, within limits, critic passed"
+   ]
+  }
+ ]
+}
